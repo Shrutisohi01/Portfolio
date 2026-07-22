@@ -186,7 +186,7 @@ Instead of managing multiple HR processes separately, the platform automates the
     lessons: ['I was responsible for developing responsive and reusable frontend components, implementing role-based interfaces for Admin and Employee portals, integrating APIs, managing application state, handling authentication flows, and ensuring a smooth user experience across various HR modules such as attendance, leave management, payroll, claims, and performance management. I also focused on optimizing performance, maintaining clean component architecture, and collaborating closely with backend developers to ensure seamless integration.'],
     liveUrl: 'https://www.oxyem.io/home',
     githubUrl: 'https://github.com/example/OXYEM',
-    previewVideo: '/public/videos/crm-preview.mp4',
+    previewVideo: '/videos/crm-preview.mp4',
     previewPoster: '/public/images/crm-poster.png',
   },
   {
@@ -257,7 +257,7 @@ These automations significantly reduced the time required to onboard new product
 
   githubUrl: '', // Private if unavailable
 
-  previewVideo: '/public/videos/inkjetworld.mp4',
+  previewVideo: '/videos/inkjetworld.mp4',
 
   previewPoster: '/public/images/inkjet-poster.png',
 }
