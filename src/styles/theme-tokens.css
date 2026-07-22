@@ -1,0 +1,24 @@
+:root {
+  /* Base surface */
+  --bg-paper: #f2ece1;
+  --bg-paper-alt: #ebe3d6;
+  --bg-card: #faf6ef;
+
+  /* Ink */
+  --ink: #2b2620;
+  --ink-soft: #6b6255;
+  --ink-muted: #a79e8e;
+
+  /* Pink system */
+  --pink-soft: #f4c9dc;
+  --pink: #e8a0c4;
+  --pink-strong: #d96fa0;
+  --pink-deep: #a8477a;
+
+  /* Borders */
+  --border: #d8cdbb;
+  --border-strong: #2b2620;
+
+  /* Functional */
+  --shadow-color: 30 20% 20%;
+}
