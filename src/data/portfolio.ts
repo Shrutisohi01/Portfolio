@@ -117,11 +117,11 @@ export const services: ServiceCard[] = [
 ];
 
 export const expertise = {
-  webDevelopment: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Tailwind CSS', 'Responsive Design', 'REST API Integration'],
-  cmsCommerce: ['WordPress', 'Shopify', 'Theme Customization'],
+  webDevelopment: ['React','Node.js','Next.js','HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'Bootstrap', 'Tailwind CSS', 'Responsive Design','API Integration','MySQL','Couchbase','NoSQL'],
+  cmsCommerce: ['WordPress','WooCommerce','Elementor','E-commerce', 'Custom Plugin Development','Shopify', 'Theme Customization'],
   tools: ['Git', 'GitHub', 'VS Code', 'Firebase', 'Postman', 'Figma', 'Vite'],
   aiWorkflow: ['Claude Code', 'Codex', 'Cursor', 'ChatGPT'],
-  exploring: ['Video Editing (VN)', 'Motion Design', 'Advanced React Animations'],
+  exploring: ['Video Editing', 'Motion Design', 'Advanced React Animations'],
 };
 
 export type Project = {
