@@ -236,86 +236,42 @@ function HeroPhotoFallback() {
   );
 }
 
-// function Hero() {
-//   return (
-//     <section className="relative overflow-hidden bg-paper text-ink">
-//       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.8),transparent_34%),radial-gradient(circle_at_15%_12%,rgba(232,160,196,0.14),transparent_18%),radial-gradient(circle_at_85%_18%,rgba(43,38,32,0.08),transparent_20%)]" />
-//       <div className="pointer-events-none absolute inset-0 opacity-35 [background-image:linear-gradient(rgba(43,38,32,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(43,38,32,0.03)_1px,transparent_1px)] [background-size:72px_72px]" />
-//       <div className="relative mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-between px-5 py-6 sm:px-8 sm:py-8 lg:py-10">
-//         <div className="flex items-start justify-between gap-6">
-//           <p className="hero-script-note max-w-[14rem] rotate-[-2deg] text-[1.75rem] leading-[0.92] text-pink-strong sm:max-w-[17rem] sm:text-[2.2rem]">
-//             First make something. Then make it beautiful.
-//           </p>
-//           <p className="hero-script-note mt-2 max-w-[12rem] rotate-[4deg] text-right text-[1.1rem] leading-[0.95] text-ink/78 sm:max-w-[14rem] sm:text-[1.3rem]">
-//             i&apos;ll point you to the good bits.
-//           </p>
-//         </div>
-
-//         <div className="relative flex flex-1 items-center justify-center py-8 sm:py-10 lg:py-12">
-//           <div className="relative isolate w-full max-w-6xl">
-//             <div className="absolute left-1/2 top-1/2 z-10 w-[min(76vw,18rem)] -translate-x-1/2 -translate-y-1/2 sm:w-[min(48vw,22rem)] lg:w-[min(34vw,27rem)]">
-//               <HeroPhotoFallback />
-//             </div>
-
-//             <div className="relative z-20">
-//               <HeroName />
-//             </div>
-//           </div>
-//         </div>
-
-//         <div className="flex items-end justify-between gap-4 pb-1">
-//           <p className="max-w-[14rem] text-[0.62rem] font-semibold uppercase tracking-[0.34em] text-ink/72 sm:max-w-none sm:text-[0.68rem]">
-//             Software Developer
-//           </p>
-//           <div className="flex flex-col items-end gap-3">
-//             <HeroContactPill />
-//             <p className="text-[0.62rem] font-semibold uppercase tracking-[0.34em] text-ink/72 sm:text-[0.68rem]">
-//               by Shruti Sohi
-//             </p>
-//           </div>
-//         </div>
-//       </div>
-//     </section>
-//   );
-// }
-
 function Hero() {
   return (
     <section className="relative overflow-hidden bg-paper text-ink">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.8),transparent_34%),radial-gradient(circle_at_15%_12%,rgba(232,160,196,0.14),transparent_18%),radial-gradient(circle_at_85%_18%,rgba(43,38,32,0.08),transparent_20%)]" />
       <div className="pointer-events-none absolute inset-0 opacity-35 [background-image:linear-gradient(rgba(43,38,32,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(43,38,32,0.03)_1px,transparent_1px)] [background-size:72px_72px]" />
-      <div className="relative mx-auto flex min-h-[92svh] max-w-7xl flex-col justify-between px-5 py-8 sm:min-h-[100svh] sm:px-8 sm:py-8 lg:py-10">
-        <div className="hidden items-start justify-between gap-6 sm:flex">
-          <p className="hero-script-note max-w-[14rem] rotate-[-2deg] text-[1.75rem] leading-[0.92] text-pink-strong sm:max-w-[17rem] sm:text-[2.2rem]">
-            First make something. Then make it beautiful.
+
+      {/* signature: oversized braces, quiet in the background */}
+      <div className="pointer-events-none absolute inset-0 z-0 flex select-none items-center justify-between px-2 font-mono text-[28vw] font-bold leading-none text-ink/[0.05] sm:text-[22vw]">
+        <span>{"{"}</span>
+        <span>{"}"}</span>
+      </div>
+
+      <div className="relative z-10 mx-auto flex min-h-[92svh] max-w-5xl flex-col justify-between px-5 py-8 sm:min-h-[100svh] sm:px-8 sm:py-8 lg:py-10">
+        <div className="hidden sm:block" />
+
+        <div className="flex flex-1 flex-col justify-center gap-6 py-10 sm:gap-8 sm:py-16">
+          <p className="hero-fade font-mono text-[0.72rem] font-medium uppercase tracking-[0.3em] text-pink-strong sm:text-[0.8rem]">
+            <span className="cursor-blink mr-2 inline-block h-5 w-[2px] translate-y-[2px] bg-pink-strong align-middle" />
+            Available for new projects
           </p>
-          <p className="hero-script-note mt-2 max-w-[12rem] rotate-[4deg] text-right text-[1.1rem] leading-[0.95] text-ink/78 sm:max-w-[14rem] sm:text-[1.3rem]">
-            i&apos;m a pinterest girly, i&apos;ll point you to the good bits.
+
+          <h1 className="hero-fade hero-fade-1 max-w-3xl text-[2.6rem] font-semibold leading-[1.05] tracking-tight text-ink sm:text-[4rem] lg:text-[5rem]">
+            I build fast, thoughtful software.
+          </h1>
+
+          <p className="hero-fade hero-fade-2 max-w-md text-[1rem] leading-relaxed text-ink/65 sm:text-[1.1rem]">
+            Full-stack developer focused on clean code, considered interfaces,
+            and shipping things that actually work.
           </p>
         </div>
 
-        <div className="relative flex flex-1 items-center justify-center py-4 sm:py-10 lg:py-12">
-          <div className="relative isolate w-full max-w-6xl">
-            <div className="absolute left-1/2 top-1/2 z-10 w-[min(64vw,17rem)] aspect-[3/4] -translate-x-1/2 -translate-y-1/2 sm:w-[min(48vw,22rem)] lg:w-[min(34vw,27rem)]">
-              <HeroPhotoFallback />
-            </div>
-
-            <div className="relative z-20">
-              <HeroName />
-            </div>
-          </div>
-        </div>
-
-        <div className="relative z-30 flex items-end justify-between gap-4 pb-1">
+        <div className="flex items-end justify-between gap-4 pb-1">
           <p className="max-w-[14rem] text-[0.62rem] font-semibold uppercase tracking-[0.34em] text-ink/72 sm:max-w-none sm:text-[0.68rem]">
             Software Developer
           </p>
-          <div className="flex flex-col items-end gap-3">
-            <HeroContactPill />
-            <p className="hidden text-[0.62rem] font-semibold uppercase tracking-[0.34em] text-ink/72 sm:block sm:text-[0.68rem]">
-              i&apos;m open to new ideas
-            </p>
-          </div>
+          <HeroContactPill />
         </div>
       </div>
     </section>
