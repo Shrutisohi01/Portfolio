@@ -1,10 +1,12 @@
+"use client";
 import {
   AnimatePresence,
+  useMotionValueEvent,
   motion,
   useReducedMotion,
   useScroll,
   useTransform,
-} from "framer-motion";
+} from "motion/react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -153,7 +155,7 @@ function HeroName() {
       scale: 1,
       transition: {
         duration: shouldReduceMotion ? 0 : 0.7,
-        ease: [0.22, 1, 0.36, 1], // confident, slightly overshooting ease
+        ease: [0.22, 1, 0.36, 1] as const , // confident, slightly overshooting ease
       },
     },
   };
@@ -352,9 +354,60 @@ function Hero() {
 // }
 
 
+// function Shell({ children }: { children: ReactNode }) {
+//   const pathname = usePathname();
+//   const isProjectsPage = pathname.startsWith("/projects");
+
+//   return (
+//     <div className="relative min-h-screen overflow-hidden bg-paper text-ink transition-colors duration-300">
+//       <AnimatedBackdrop />
+//       <div
+//         className="pointer-events-none fixed inset-0 grain-overlay"
+//         aria-hidden
+//       />
+//       <header className="sticky top-0 z-40 border-b border-border bg-card/82 backdrop-blur-xl transition-colors duration-300">
+//         <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
+//           <button
+//             type="button"
+//             onClick={() => navigate("/")}
+//             className="flex items-baseline gap-3 text-left"
+//           >
+//             <span className="text-base font-semibold tracking-tight text-ink">
+//               {brand.name}
+//             </span>
+//             <span className="hidden text-xs text-ink-muted sm:inline"></span>
+//           </button>
+//           <div className="flex items-center gap-3">
+//             <button
+//               type="button"
+//               onClick={() => navigate(isProjectsPage ? "/" : "/projects")}
+//               className="hidden rounded-full border border-border bg-card px-4 py-2 text-sm text-ink-soft transition hover:border-border-strong hover:text-ink sm:inline-flex"
+//             >
+//               {isProjectsPage ? "Home" : "Projects"}
+//             </button>
+//           </div>
+//         </div>
+//       </header>
+//       {children}
+//     </div>
+//   );
+// }
+
 function Shell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const isProjectsPage = pathname.startsWith("/projects");
+
+  const { scrollY } = useScroll();
+  const [hidden, setHidden] = useState(false);
+
+  useMotionValueEvent(scrollY, "change", (current) => {
+    const previous = scrollY.getPrevious() ?? 0;
+    if (current > previous && current > 150) {
+      setHidden(true);
+    } else {
+      setHidden(false);
+    }
+  });
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-paper text-ink transition-colors duration-300">
@@ -363,7 +416,14 @@ function Shell({ children }: { children: ReactNode }) {
         className="pointer-events-none fixed inset-0 grain-overlay"
         aria-hidden
       />
-      <header className="sticky top-0 z-40 border-b border-border bg-card/82 backdrop-blur-xl transition-colors duration-300">
+      <motion.header
+        className="fixed top-0 z-40 w-full border-b border-border bg-card/82 backdrop-blur-xl transition-colors duration-300"
+        animate={{
+          y: hidden ? -140 : 0,
+          opacity: hidden ? 0 : 1,
+        }}
+        transition={{ duration: 0.3, ease: "easeInOut" }}
+      >
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
           <button
             type="button"
@@ -385,7 +445,7 @@ function Shell({ children }: { children: ReactNode }) {
             </button>
           </div>
         </div>
-      </header>
+      </motion.header>
       {children}
     </div>
   );
