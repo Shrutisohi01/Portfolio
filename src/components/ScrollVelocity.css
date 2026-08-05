@@ -1,0 +1,76 @@
+.parallax {
+  position: relative;
+  overflow: hidden;
+}
+
+.scroller {
+  display: flex;
+  white-space: nowrap;
+  text-align: center;
+  font-family: sans-serif;
+  font-size: 2.25rem;
+  font-weight: bold;
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.1));
+}
+
+.scroller span {
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .scroller {
+    font-size: 5rem;
+    line-height: 5rem;
+  }
+}
+
+.parallax {
+  position: relative;
+  overflow: hidden;
+}
+
+.scroller {
+  display: flex;
+  white-space: nowrap;
+  text-align: center;
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.scroller span {
+  flex-shrink: 0;
+}
+
+.hero-scroll-text {
+  color: theme('colors.ink');
+  opacity: 0.9;
+  padding-right: 0.4em;
+}
+
+.hero-scroll-text:nth-of-type(2n) {
+  color: theme('colors.pink-strong');
+}
+
+@media (min-width: 0px) {
+  .scroller {
+    font-size: 12vw;
+    line-height: 1;
+  }
+}
+
+@media (min-width: 768px) {
+  .scroller {
+    font-size: 9vw;
+    line-height: 1;
+  }
+}
+
+@media (min-width: 1280px) {
+  .scroller {
+    font-size: 7.5vw;
+    line-height: 1;
+  }
+}

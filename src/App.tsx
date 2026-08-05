@@ -34,6 +34,8 @@ import { Button } from "./components/Button";
 import { ContactForm } from "./components/ContactForm";
 import CustomCursor from "./components/CustomCursor";
 import ProjectPreviewVideo from "./components/ProjectPreviewVedio";
+import ScrollVelocity from "./components/ScrollVelocity";
+import SwarmCursor from "./components/SwarmCursor";
 import { ProjectCard } from "./components/ProjectCard";
 import { RotatedCard } from "./components/RotatedCard";
 import { SectionHeading } from "./components/SectionHeading";
@@ -236,47 +238,119 @@ function HeroPhotoFallback() {
   );
 }
 
+// function Hero() {
+//   return (
+//     <section className="relative overflow-hidden bg-paper text-ink">
+//       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.8),transparent_34%),radial-gradient(circle_at_15%_12%,rgba(232,160,196,0.14),transparent_18%),radial-gradient(circle_at_85%_18%,rgba(43,38,32,0.08),transparent_20%)]" />
+//       <div className="pointer-events-none absolute inset-0 opacity-35 [background-image:linear-gradient(rgba(43,38,32,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(43,38,32,0.03)_1px,transparent_1px)] [background-size:72px_72px]" />
+
+//       {/* signature: oversized braces, quiet in the background */}
+//       <div className="pointer-events-none absolute inset-0 z-0 flex select-none items-center justify-between px-2 font-mono text-[28vw] font-bold leading-none text-ink/[0.05] sm:text-[22vw]">
+//         <span>{"{"}</span>
+//         <span>{"}"}</span>
+//       </div>
+
+//       <div className="relative z-10 mx-auto flex min-h-[92svh] max-w-5xl flex-col justify-between px-5 py-8 sm:min-h-[100svh] sm:px-8 sm:py-8 lg:py-10">
+//         <div className="hidden sm:block" />
+
+//         <div className="flex flex-1 flex-col justify-center gap-6 py-10 sm:gap-8 sm:py-16">
+//           <p className="hero-fade font-mono text-[0.72rem] font-medium uppercase tracking-[0.3em] text-pink-strong sm:text-[0.8rem]">
+//             <span className="cursor-blink mr-2 inline-block h-5 w-[2px] translate-y-[2px] bg-pink-strong align-middle" />
+//             Available for new projects
+//           </p>
+
+//           <h1 className="hero-fade hero-fade-1 max-w-3xl text-[2.6rem] font-semibold leading-[1.05] tracking-tight text-ink sm:text-[4rem] lg:text-[5rem]">
+//             I build fast, thoughtful software.
+//           </h1>
+
+//           <p className="hero-fade hero-fade-2 max-w-md text-[1rem] leading-relaxed text-ink/65 sm:text-[1.1rem]">
+//             Full-stack developer focused on clean code, considered interfaces,
+//             and shipping things that actually work.
+//           </p>
+//         </div>
+
+//         <div className="flex items-end justify-between gap-4 pb-1">
+//           <p className="max-w-[14rem] text-[0.62rem] font-semibold uppercase tracking-[0.34em] text-ink/72 sm:max-w-none sm:text-[0.68rem]">
+//             Software Developer
+//           </p>
+//           <HeroContactPill />
+//         </div>
+//       </div>
+//     </section>
+//   );
+// }
+
+
 function Hero() {
   return (
     <section className="relative overflow-hidden bg-paper text-ink">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.8),transparent_34%),radial-gradient(circle_at_15%_12%,rgba(232,160,196,0.14),transparent_18%),radial-gradient(circle_at_85%_18%,rgba(43,38,32,0.08),transparent_20%)]" />
       <div className="pointer-events-none absolute inset-0 opacity-35 [background-image:linear-gradient(rgba(43,38,32,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(43,38,32,0.03)_1px,transparent_1px)] [background-size:72px_72px]" />
 
-      {/* signature: oversized braces, quiet in the background */}
-      <div className="pointer-events-none absolute inset-0 z-0 flex select-none items-center justify-between px-2 font-mono text-[28vw] font-bold leading-none text-ink/[0.05] sm:text-[22vw]">
-        <span>{"{"}</span>
-        <span>{"}"}</span>
-      </div>
-
-      <div className="relative z-10 mx-auto flex min-h-[92svh] max-w-5xl flex-col justify-between px-5 py-8 sm:min-h-[100svh] sm:px-8 sm:py-8 lg:py-10">
+      <div className="relative z-10 mx-auto flex min-h-[92svh] flex-col justify-between px-5 py-8 sm:min-h-[100svh] sm:px-8 sm:py-8 lg:py-10">
         <div className="hidden sm:block" />
 
-        <div className="flex flex-1 flex-col justify-center gap-6 py-10 sm:gap-8 sm:py-16">
-          <p className="hero-fade font-mono text-[0.72rem] font-medium uppercase tracking-[0.3em] text-pink-strong sm:text-[0.8rem]">
-            <span className="cursor-blink mr-2 inline-block h-5 w-[2px] translate-y-[2px] bg-pink-strong align-middle" />
-            Available for new projects
-          </p>
-
-          <h1 className="hero-fade hero-fade-1 max-w-3xl text-[2.6rem] font-semibold leading-[1.05] tracking-tight text-ink sm:text-[4rem] lg:text-[5rem]">
-            I build fast, thoughtful software.
-          </h1>
-
-          <p className="hero-fade hero-fade-2 max-w-md text-[1rem] leading-relaxed text-ink/65 sm:text-[1.1rem]">
-            Full-stack developer focused on clean code, considered interfaces,
-            and shipping things that actually work.
-          </p>
+        <div className="flex flex-1 flex-col justify-center gap-8 py-10 sm:py-16">
+          <ScrollVelocity
+            texts={["First Make Something", "Then Make It Beautiful","First Make Something", "Then Make It Beautiful"]}
+            velocity={40}
+            numCopies={4}
+            damping={40}
+            stiffness={300}
+            className="hero-scroll-text"
+          />
         </div>
-
-        <div className="flex items-end justify-between gap-4 pb-1">
+         <div className="flex items-end justify-between gap-4 pb-1">
           <p className="max-w-[14rem] text-[0.62rem] font-semibold uppercase tracking-[0.34em] text-ink/72 sm:max-w-none sm:text-[0.68rem]">
-            Software Developer
-          </p>
-          <HeroContactPill />
-        </div>
+           Software Developer
+        </p>
+         <HeroContactPill />
+       </div>
       </div>
     </section>
   );
 }
+
+// function Hero() {
+//   return (
+//     <section className="relative overflow-hidden bg-paper text-ink min-h-[92svh] sm:min-h-[100svh]">
+//   <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.8),transparent_34%),radial-gradient(circle_at_15%_12%,rgba(232,160,196,0.14),transparent_18%),radial-gradient(circle_at_85%_18%,rgba(43,38,32,0.08),transparent_20%)]" />
+//   <div className="pointer-events-none absolute inset-0 opacity-35 [background-image:linear-gradient(rgba(43,38,32,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(43,38,32,0.03)_1px,transparent_1px)] [background-size:72px_72px]" />
+
+//   <SwarmCursor
+//     color="#2b2620"
+//     accentColor="#e8a0c4"
+//     count={14}
+//     size={9}
+//     merge={0.75}
+//     glow={0.7}
+//     opacity={0.9}
+//     spread={110}
+//     separation={0.18}
+//     speed={2.2}
+//     wander={0.3}
+//     trail={0.7}
+//     className="absolute inset-0 z-0"
+//   >
+//     <div className="relative z-10 mx-auto flex h-full w-full max-w-5xl flex-col justify-between px-5 py-8 sm:px-8 sm:py-8 lg:py-10">
+//       <div className="hidden sm:block" />
+
+//       <div className="flex flex-1 flex-col justify-center gap-8 py-10 sm:py-16">
+//         <ScrollVelocity
+//           texts={["First Make Something", "Then Make It Beautiful"]}
+//           velocity={40}
+//           numCopies={4}
+//           damping={40}
+//           stiffness={300}
+//           className="hero-scroll-text"
+//         />
+//       </div>
+//     </div>
+//   </SwarmCursor>
+// </section>
+//   );
+// }
+
 
 function Shell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
