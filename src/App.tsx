@@ -37,6 +37,7 @@ import { ContactForm } from "./components/ContactForm";
 import CustomCursor from "./components/CustomCursor";
 import ProjectPreviewVideo from "./components/ProjectPreviewVedio";
 import ScrollVelocity from "./components/ScrollVelocity";
+import DetailSection from "./components/DetailSection";
 import SwarmCursor from "./components/SwarmCursor";
 import { ProjectCard } from "./components/ProjectCard";
 import { RotatedCard } from "./components/RotatedCard";
@@ -51,6 +52,7 @@ import {
   services,
 } from "./data/portfolio";
 import { useGithubRepos } from "./hooks/useGithubRepos";
+ 
 
 function usePathname() {
   const [pathname, setPathname] = useState(() => window.location.pathname);
@@ -1221,7 +1223,7 @@ function HomePage() {
     <Shell>
       <main>
         <Hero />
-        <StatementSection />
+        <DetailSection />
         <SelectedWorkSection />
         <ExpertiseSection />
         <ServicesSection />
